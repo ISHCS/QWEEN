@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="title">Queen Styles | Ladies' Clothing Shop</title>
+    <meta name="description" content="Discover elegant women's clothing at Queen Styles. Shop dresses, abayas, hijabs, and more for timeless style and sophistication.">
+    <meta property="og:title" content="Queen Styles | Women's Fashion">
+    <meta property="og:description" content="Explore our curated collection of elegant dresses, abayas, and accessories.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1603796846096-4b5c2b8c0b43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=630&q=80&text=Queen+Styles+Crown">
+    <meta property="og:url" content="index.html">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;700&family=Noto+Serif+Ethiopic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom styles to enhance Tailwind's utility classes */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8e1e9 0%, #fff5e1 100%); /* Attractive gradient background */
+            color: #4b5563; /* Subtle dark gray */
+            background-attachment: fixed;
+        }
+        .playfair-font {
+            font-family: 'Playfair Display', serif;
+        }
+        [lang="am"], [lang="om"], [lang="ti"] {
+            font-family: 'Noto Serif Ethiopic', serif;
+        }
+        [lang="ar"] {
+            font-family: 'Noto Naskh Arabic', sans-serif;
+        }
+        .hero-section {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('https://images.unsplash.com/photo-1603796846096-4b5c2b8c0b43?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-position: center;
+            background-size: cover;
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        /* Hide sections by default, JavaScript will toggle visibility */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Language dropdown styles */
+        .language-dropdown {
+            position: relative;
+        }
+        .language-dropdown-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+        }
+        .language-dropdown-menu.show {
+            display: block;
+        }
+        .language-item img {
+            width: 24px;
+            height: 16px;
+            margin-right: 8px;
+        }
+        /* RTL support for Arabic */
+        [dir="rtl"] {
+            text-align: right;
+        }
+        [dir="rtl"] .container {
+            direction: rtl;
+        }
+        [dir="rtl"] .nav-link {
+            text-align: right;
+        }
+        [dir="rtl"] .language-item img {
+            margin-right: 0;
+            margin-left: 8px;
+        }
+        /* Enhanced card styling */
+        .gallery-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Social media icons */
+        .social-link {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-link:hover {
+            color: #D4AF37;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/95 backdrop-blur-md shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Shop Name/Logo -->
+            <a href="#" class="playfair-font text-3xl font-bold text-[#D4AF37] flex items-center">
+                <i class="fas fa-crown mr-2 text-[#D4AF37]"></i> Queen Styles
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="nav-link text-lg font-medium text-gray-600 hover:text-[#D4AF37] transition-colors duration-300" data-translate="nav-home">Home</a>
+                <a href="#gallery" class="nav-link text-lg font-medium text-gray-600 hover:text-[#D4AF37] transition-colors duration-300" data-translate="nav-gallery">Gallery</a>
+                <a href="#about" class="nav-link text-lg font-medium text-gray-600 hover:text-[#D4AF37] transition-colors duration-300" data-translate="nav-about">About Us</a>
+                <a href="#contact" class="nav-link text-lg font-medium text-gray-600 hover:text-[#D4AF37] transition-colors duration-300" data-translate="nav-contact">Contact</a>
+                <!-- Language Dropdown -->
+                <div class="language-dropdown">
+                    <button id="language-button" class="flex items-center text-gray-600 hover:text-[#D4AF37] focus:outline-none transition-colors duration-300" aria-label="Select language" aria-expanded="false">
+                        <img src="https://flagcdn.com/24x18/gb.png" alt="English flag" class="w-6 h-4 mr-2">
+                        <span data-translate="lang-en">English</span>
+                    </button>
+                    <div id="language-dropdown-menu" class="language-dropdown-menu">
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="am">
+                            <img src="https://flagcdn.com/24x18/et.png" alt="Amharic flag"> <span data-translate="lang-am">Amharic</span>
+                        </a>
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="en">
+                            <img src="https://flagcdn.com/24x18/gb.png" alt="English flag"> <span data-translate="lang-en">English</span>
+                        </a>
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="ar">
+                            <img src="https://flagcdn.com/24x18/sa.png" alt="Arabic flag"> <span data-translate="lang-ar">Arabic</span>
+                        </a>
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="om">
+                            <img src="https://flagcdn.com/24x18/et.png" alt="Oromo flag"> <span data-translate="lang-om">Oromo</span>
+                        </a>
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="ti">
+                            <img src="https://flagcdn.com/24x18/er.png" alt="Tigrinya flag"> <span data-translate="lang-ti">Tigrinya</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <div class="flex items-center md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 hover:text-[#D4AF37] focus:outline-none mr-4" aria-label="Toggle mobile menu" aria-expanded="false">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+                <!-- Mobile Language Dropdown -->
+                <div class="language-dropdown">
+                    <button id="mobile-language-button" class="flex items-center text-gray-600 hover:text-[#D4AF37] focus:outline-none" aria-label="Select language" aria-expanded="false">
+                        <img src="https://flagcdn.com/24x18/gb.png" alt="English flag" class="w-6 h-4 mr-2">
+                        <span>EN</span>
+                    </button>
+                    <div id="mobile-language-dropdown-menu" class="language-dropdown-menu">
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="am">
+                            <img src="https://flagcdn.com/24x18/et.png" alt="Amharic flag"> <span data-translate="lang-am">Amharic</span>
+                        </a>
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="en">
+                            <img src="https://flagcdn.com/24x18/gb.png" alt="English flag"> <span data-translate="lang-en">English</span>
+                        </a>
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="ar">
+                            <img src="https://flagcdn.com/24x18/sa.png" alt="Arabic flag"> <span data-translate="lang-ar">Arabic</span>
+                        </a>
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="om">
+                            <img src="https://flagcdn.com/24x18/et.png" alt="Oromo flag"> <span data-translate="lang-om">Oromo</span>
+                        </a>
+                        <a href="#" class="language-item flex items-center px-4 py-2 text-gray-600 hover:bg-[#FFF5E1] hover:text-[#D4AF37] transition-colors duration-200" data-lang="ti">
+                            <img src="https://flagcdn.com/24x18/er.png" alt="Tigrinya flag"> <span data-translate="lang-ti">Tigrinya</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200">
+            <nav class="flex flex-col items-center py-4 space-y-4">
+                <a href="#home" class="nav-link text-xl font-medium text-gray-600 hover:text-[#D4AF37] transition-colors duration-300 w-full text-center py-2" data-translate="nav-home">Home</a>
+                <a href="#gallery" class="nav-link text-xl font-medium text-gray-600 hover:text-[#D4AF37] transition-colors duration-300 w-full text-center py-2" data-translate="nav-gallery">Gallery</a>
+                <a href="#about" class="nav-link text-xl font-medium text-gray-600 hover:text-[#D4AF37] transition-colors duration-300 w-full text-center py-2" data-translate="nav-about">About Us</a>
+                <a href="#contact" class="nav-link text-xl font-medium text-gray-600 hover:text-[#D4AF37] transition-colors duration-300 w-full text-center py-2" data-translate="nav-contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Home Section -->
+        <section id="home" class="page-section active">
+            <div class="hero-section py-24 text-center">
+                <div class="bg-white/80 backdrop-blur-md inline-block px-8 py-6 rounded-xl border border-[#D4AF37]/20">
+                    <h1 class="playfair-font text-5xl md:text-7xl font-bold text-[#D4AF37] animate-pulse">Queen Styles</h1>
+                    <p class="mt-4 text-2xl md:text-3xl text-gray-700 italic" data-translate="hero-subtitle">Where Style Meets Grace</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="page-section pt-8">
+            <h2 class="playfair-font text-4xl md:text-5xl font-bold text-center text-[#D4AF37] mb-10" data-translate="gallery-title">Our Collection</h2>
+            
+            <!-- Gallery Categories -->
+            <div class="space-y-16">
+                <!-- Dresses Category -->
+                <div>
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-6" data-translate="gallery-dresses">Dresses</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="Flowy Maxi Dress1.jpg" alt="Elegant floral A-line dress in soft pink hues for garden parties or summer evenings" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">A-Line Floral Dress</p>
+                                <p class="text-sm text-gray-500 mt-2">Perfect for a garden party or a summer evening out.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="Classic A-Line Skirt12.jpeg" alt="Lightweight flowy maxi dress in pastel colors for a breezy effortless look" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Flowy Maxi Dress</p>
+                                <p class="text-sm text-gray-500 mt-2">Lightweight and comfortable for a breezy, effortless look.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="Delicate Lace Blouse5.jpg" alt="Luxurious satin evening gown in deep tones for glamorous nights" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Satin Evening Gown</p>
+                                <p class="text-sm text-gray-500 mt-2">Exquisitely crafted for a night of glamour and sophistication.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tops Category -->
+                <div>
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-6" data-translate="gallery-tops">Tops</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="Pastel Pleated Skirt11.jpeg" alt="Delicate lace blouse with intricate patterns for a romantic touch" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Delicate Lace Blouse</p>
+                                <p class="text-sm text-gray-500 mt-2">A timeless piece that adds a touch of romantic elegance to any outfit.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="Pastel Pleated Skirt13.jpeg" alt="Silky off-shoulder blouse in neutral tones for versatile styling" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Off-Shoulder Silk Blouse</p>
+                                <p class="text-sm text-gray-500 mt-2">Soft and luxurious, ideal for both casual and formal occasions.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="Satin Evening Gown4.jpg" alt="Light chiffon top with floral embroidery for a feminine look" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Embroidered Chiffon Top</p>
+                                <p class="text-sm text-gray-500 mt-2">Delicate embroidery adds charm to this airy, elegant top.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skirts Category -->
+                <div>
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-6" data-translate="gallery-skirts">Skirts</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="SCART1.jpeg" alt="Pastel pleated skirt with flowing fabric for casual or formal wear" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Pastel Pleated Skirt</p>
+                                <p class="text-sm text-gray-500 mt-2">Flowing and feminine, perfect for both casual and formal settings.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="SCERT.jpeg" alt="Classic A-line skirt in bold colors for a timeless silhouette" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Classic A-Line Skirt</p>
+                                <p class="text-sm text-gray-500 mt-2">A versatile piece that pairs effortlessly with any top.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="SCERT.jpeg" alt="Elegant midi skirt with subtle patterns for a sophisticated look" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Patterned Midi Skirt</p>
+                                <p class="text-sm text-gray-500 mt-2">Perfect for adding a touch of elegance to your wardrobe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abayas Category -->
+                <div>
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-6" data-translate="gallery-abayas">Abayas</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="abbaya1.jpeg" alt="Elegant embroidered abaya with intricate designs for sophisticated occasions" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Embroidered Abaya</p>
+                                <p class="text-sm text-gray-500 mt-2">Exquisite craftsmanship and intricate details for a sophisticated look.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="abaya2.jpeg" alt="Luxurious silk abaya in soft hues for a refined appearance" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Silk Abaya</p>
+                                <p class="text-sm text-gray-500 mt-2">Smooth and elegant, perfect for special occasions.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="abaya3.jpeg" alt="Lightweight chiffon abaya with modern design for everyday elegance" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Chiffon Abaya</p>
+                                <p class="text-sm text-gray-500 mt-2">Breathable and stylish, ideal for daily wear.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hijab Category -->
+                <div>
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-6" data-translate="gallery-hijab">Hijab</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="HIJAB1.jpeg" alt="Luxurious printed silk hijab in vibrant colors to elevate any ensemble" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Printed Silk Hijab</p>
+                                <p class="text-sm text-gray-500 mt-2">A versatile accessory to add a pop of color and luxury to any ensemble.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="HIJAB2.jpeg" alt="Soft cashmere hijab in neutral tones for warmth and elegance" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Cashmere Hijab</p>
+                                <p class="text-sm text-gray-500 mt-2">Cozy and elegant, perfect for cooler days.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="HIJAB3.jpeg" alt="Light chiffon hijab with floral patterns for a delicate touch" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Floral Chiffon Hijab</p>
+                                <p class="text-sm text-gray-500 mt-2">Airy and feminine, ideal for adding a soft accent to your outfit.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shoes Category -->
+                <div>
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-6" data-translate="gallery-shoes">Shoes</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80" alt="Classic leather heels in neutral tones for elegant occasions" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Classic Leather Heels</p>
+                                <p class="text-sm text-gray-500 mt-2">Timeless elegance for formal events or professional settings.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=800&q=80" alt="Strappy sandals with embellishments for a chic summer look" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Strappy Sandals</p>
+                                <p class="text-sm text-gray-500 mt-2">Perfect for a stylish and comfortable summer outing.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="SHOSE1.jpeg" alt="Sleek ankle boots in versatile shades for all seasons" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Sleek Ankle Boots</p>
+                                <p class="text-sm text-gray-500 mt-2">Versatile and stylish, ideal for any season.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bags Category -->
+                <div>
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-6" data-translate="gallery-bags">Bags</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="BAG4.jpeg" alt="Structured tote bag in premium leather for everyday sophistication" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Leather Tote Bag</p>
+                                <p class="text-sm text-gray-500 mt-2">Spacious and elegant, perfect for work or casual outings.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="BAG1.jpeg" alt="Chic crossbody bag for a minimalist yet stylish look" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Crossbody Bag</p>
+                                <p class="text-sm text-gray-500 mt-2">Compact and stylish, ideal for hands-free convenience.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="BAG3.jpeg" alt="Embellished clutch for glamorous evening events" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Embellished Clutch</p>
+                                <p class="text-sm text-gray-500 mt-2">A stunning accessory for evening glamour.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessories Category -->
+                <div>
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-6" data-translate="gallery-accessories">Accessories</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="ACCSS1.jpeg" alt="Structured leather handbag in classic shades for a polished everyday look" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Structured Leather Handbag</p>
+                                <p class="text-sm text-gray-500 mt-2">A chic and practical accessory to complete your polished look.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="ACCSS2.jpeg" alt="Dainty gold necklace with a minimalist pendant for subtle elegance" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Minimalist Gold Necklace</p>
+                                <p class="text-sm text-gray-500 mt-2">A delicate piece to add a touch of sophistication to any outfit.</p>
+                            </div>
+                        </div>
+                        <div class="gallery-card bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="ACCSES3.jpeg" alt="Statement hoop earrings in gold for a bold yet elegant look" class="w-full h-80 object-cover" loading="lazy">
+                            <div class="p-6 text-center">
+                                <p class="font-semibold text-xl">Gold Hoop Earrings</p>
+                                <p class="text-sm text-gray-500 mt-2">Bold and stylish, perfect for elevating your ensemble.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="page-section pt-8">
+            <div class="bg-white/95 backdrop-blur-md rounded-lg shadow-lg p-8 md:p-12">
+                <h2 class="playfair-font text-4xl md:text-5xl font-bold text-center text-[#D4AF37] mb-8" data-translate="about-title">About Us</h2>
+                <div class="prose max-w-none text-gray-700 leading-relaxed">
+                    <p class="mb-4">
+                        Queen Styles was born from a simple yet powerful idea: to offer women not just clothing, but an expression of grace and timeless beauty. We believe that true elegance is a reflection of a woman’s inner confidence and unique spirit. Our journey began with a passion for classic silhouettes and quality fabrics that feel as good as they look.
+                    </p>
+                    <p class="mb-4">
+                        Our mission is to empower women to feel beautiful and confident in every moment, regardless of their cultural or linguistic background. We proudly offer our website in Amharic, English, Arabic, Oromo, and Tigrinya to ensure accessibility for our diverse customers. We meticulously curate each piece, from the finest materials to the most delicate details, to ensure it meets our high standards of quality and style.
+                    </p>
+                    <p>
+                        Our collections are inspired by the modern woman who values subtlety and sophistication. Whether it's a flowing abaya, a delicate lace top, or a beautifully tailored dress, every item at Queen Styles is designed to inspire and delight. Welcome to a world where fashion is an art form, and you are the masterpiece.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section pt-8">
+            <h2 class="playfair-font text-4xl md:text-5xl font-bold text-center text-[#D4AF37] mb-8" data-translate="contact-title">Get In Touch</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Contact Details & Form -->
+                <div class="bg-white/95 backdrop-blur-md rounded-lg shadow-lg p-8">
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-4" data-translate="contact-details">Our Details</h3>
+                    <ul class="text-lg space-y-4 text-gray-600 mb-8">
+                        <li><i class="fas fa-phone-alt text-[#D4AF37] mr-3"></i>+251911172540</li>
+                        <li><i class="fas fa-envelope text-[#D4AF37] mr-3"></i>info@queenstyles.com</li>
+                        <li><i class="fas fa-map-marker-alt text-[#D4AF37] mr-3"></i>awlo business center first floor SHOP NO 107</li>
+                        <li><i class="fab fa-tiktok text-[#D4AF37] mr-3"></i><a href="https://www.tiktok.com/@queenstyle55" target="_blank" class="hover:text-[#D4AF37] transition-colors duration-300" data-translate="social-tiktok">Follow us on TikTok</a></li>
+                        <li><i class="fab fa-instagram text-[#D4AF37] mr-3"></i><a href="https://www.instagram.com/queenstyles" target="_blank" class="hover:text-[#D4AF37] transition-colors duration-300" data-translate="social-instagram">Follow us on Instagram</a></li>
+                        <li><i class="fab fa-facebook text-[#D4AF37] mr-3"></i><a href="https://www.facebook.com/queenstyles" target="_blank" class="hover:text-[#D4AF37] transition-colors duration-300" data-translate="social-facebook">Follow us on Facebook</a></li>
+                        <li><i class="fab fa-twitter text-[#D4AF37] mr-3"></i><a href="https://www.twitter.com/queenstyles" target="_blank" class="hover:text-[#D4AF37] transition-colors duration-300" data-translate="social-twitter">Follow us on Twitter</a></li>
+                        <li><i class="fab fa-pinterest text-[#D4AF37] mr-3"></i><a href="https://www.pinterest.com/queenstyles" target="_blank" class="hover:text-[#D4AF37] transition-colors duration-300" data-translate="social-pinterest">Follow us on Pinterest</a></li>
+                    </ul>
+
+                    <h3 class="playfair-font text-3xl font-semibold text-gray-800 mb-4" data-translate="contact-form-title">Send Us a Message</h3>
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700" data-translate="form-name">Name</label>
+                            <input type="text" id="name" name="name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#D4AF37] focus:ring focus:ring-[#FFF5E1] focus:ring-opacity-50 transition-colors duration-300">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700" data-translate="form-email">Email</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#D4AF37] focus:ring focus:ring-[#FFF5E1] focus:ring-opacity-50 transition-colors duration-300">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700" data-translate="form-message">Message</label>
+                            <textarea id="message" name="message" rows="4" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-[#D4AF37] focus:ring focus:ring-[#FFF5E1] focus:ring-opacity-50 transition-colors duration-300"></textarea>
+                        </div>
+                        <button type="submit" class="w-full md:w-auto px-6 py-3 bg-[#D4AF37] text-white rounded-lg shadow-md hover:bg-[#B8972E] transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#FFF5E1] focus:ring-offset-2" data-translate="form-submit">Send Message</button>
+                    </form>
+                </div>
+                
+                <!-- Location Map -->
+                <div class="bg-white/95 backdrop-blur-md rounded-lg shadow-lg overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d246.29643247840622!2d38.78815538287829!3d8.995786965752355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b8502b9fde827%3A0xa2de1724cdb233da!2sAwlo%20Business%20center!5e0!3m2!1sen!2set!4v1757259721412!5m2!1sen!2set" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#FFF5E1]/80 backdrop-blur-md mt-16 py-8 text-center text-gray-600">
+        <div class="container mx-auto px-4">
+            <h3 class="playfair-font text-2xl font-semibold text-[#D4AF37] mb-4" data-translate="footer-follow">Follow Us</h3>
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.tiktok.com/@queenstyle55" target="_blank" class="social-link text-2xl text-gray-600" aria-label="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://www.instagram.com/@queenstyle55" target="_blank" class="social-link text-2xl text-gray-600" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/queenstyles" target="_blank" class="social-link text-2xl text-gray-600" aria-label="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.twitter.com/queenstyles" target="_blank" class="social-link text-2xl text-gray-600" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.pinterest.com/queenstyles" target="_blank" class="social-link text-2xl text-gray-600" aria-label="Pinterest">
+                    <i class="fab fa-pinterest"></i>
+                </a>
+            </div>
+            <p>&copy; <span id="year"></span> Queen Styles. <span data-translate="footer-rights">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Translations object
+        const translations = {
+            en: {
+                'title': 'Queen Styles | Ladies\' Clothing Shop',
+                'nav-home': 'Home',
+                'nav-gallery': 'Gallery',
+                'nav-about': 'About Us',
+                'nav-contact': 'Contact',
+                'lang-am': 'Amharic',
+                'lang-en': 'English',
+                'lang-ar': 'Arabic',
+                'lang-om': 'Oromo',
+                'lang-ti': 'Tigrinya',
+                'hero-subtitle': 'Where Style Meets Grace',
+                'gallery-title': 'Our Collection',
+                'gallery-dresses': 'Dresses',
+                'gallery-tops': 'Tops',
+                'gallery-skirts': 'Skirts',
+                'gallery-abayas': 'Abayas',
+                'gallery-hijab': 'Hijab',
+                'gallery-shoes': 'Shoes',
+                'gallery-bags': 'Bags',
+                'gallery-accessories': 'Accessories',
+                'about-title': 'About Us',
+                'contact-title': 'Get In Touch',
+                'contact-details': 'Our Details',
+                'contact-form-title': 'Send Us a Message',
+                'form-name': 'Name',
+                'form-email': 'Email',
+                'form-message': 'Message',
+                'form-submit': 'Send Message',
+                'social-tiktok': 'Follow us on TikTok',
+                'social-instagram': 'Follow us on Instagram',
+                'social-facebook': 'Follow us on Facebook',
+                'social-twitter': 'Follow us on Twitter',
+                'social-pinterest': 'Follow us on Pinterest',
+                'footer-follow': 'Follow Us',
+                'footer-rights': 'All rights reserved.'
+            },
+            am: {
+                'title': 'ንግሥት ቅጥ (Queen Styles) | የሴቶች ልብስ ሱቅ',
+                'nav-home': 'መነሻ',
+                'nav-gallery': 'ጋለሪ',
+                'nav-about': 'ስለ እኛ',
+                'nav-contact': 'አግኙን',
+                'lang-am': 'አማርኛ',
+                'lang-en': 'እንግሊዝኛ',
+                'lang-ar': 'ዓረብኛ',
+                'lang-om': 'ኦሮምኛ',
+                'lang-ti': 'ትግርኛ',
+                'hero-subtitle': 'ቅጥ እና ጸጋ የሚገናኙበት',
+                'gallery-title': 'የእኛ ስብስብ',
+                'gallery-dresses': 'ቀሚሶች',
+                'gallery-tops': 'ሸሚዞች',
+                'gallery-skirts': 'ቀሚሶች (ስኪርት)',
+                'gallery-abayas': 'አባያዎች',
+                'gallery-hijab': 'ሂጃብ',
+                'gallery-shoes': 'ጫማዎች',
+                'gallery-bags': 'ቦርሳዎች',
+                'gallery-accessories': 'መለዋወጫዎች',
+                'about-title': 'ስለ እኛ',
+                'contact-title': 'አግኙን',
+                'contact-details': 'የእኛ ዝርዝሮች',
+                'contact-form-title': 'መልእክት ይላኩልን',
+                'form-name': 'ስም',
+                'form-email': 'ኢሜይል',
+                'form-message': 'መልእክት',
+                'form-submit': 'መልእክት ላክ',
+                'social-tiktok': 'በቲክቶክ ላይ ተከተሉን',
+                'social-instagram': 'በኢንስታግራም ላይ ተከተሉን',
+                'social-facebook': 'በፌስቡክ ላይ ተከተሉን',
+                'social-twitter': 'በትዊተር ላይ ተከተሉን',
+                'social-pinterest': 'በፒንተረስት ላይ ተከተሉን',
+                'footer-follow': 'ተከተሉን',
+                'footer-rights': 'ሁሉም መብቶች የተጠበቁ ናቸው።'
+            },
+            ar: {
+                'title': 'كوين ستايلز | متجر ملابس نسائية',
+                'nav-home': 'الرئيسية',
+                'nav-gallery': 'المعرض',
+                'nav-about': 'من نحن',
+                'nav-contact': 'اتصل بنا',
+                'lang-am': 'الأمهرية',
+                'lang-en': 'الإنجليزية',
+                'lang-ar': 'العربية',
+                'lang-om': 'الأورومية',
+                'lang-ti': 'التغرينية',
+                'hero-subtitle': 'حيث يلتقي الأناقة بالرقي',
+                'gallery-title': 'مجموعتنا',
+                'gallery-dresses': 'الفساتين',
+                'gallery-tops': 'البلوزات',
+                'gallery-skirts': 'التنانير',
+                'gallery-abayas': 'العبايات',
+                'gallery-hijab': 'الحجاب',
+                'gallery-shoes': 'الأحذية',
+                'gallery-bags': 'الحقائب',
+                'gallery-accessories': 'الإكسسوارات',
+                'about-title': 'من نحن',
+                'contact-title': 'تواصلوا معنا',
+                'contact-details': 'تفاصيلنا',
+                'contact-form-title': 'أرسل لنا رسالة',
+                'form-name': 'الاسم',
+                'form-email': 'البريد الإلكتروني',
+                'form-message': 'الرسالة',
+                'form-submit': 'إرسال الرسالة',
+                'social-tiktok': 'تابعنا على تيك توك',
+                'social-instagram': 'تابعنا على إنستغرام',
+                'social-facebook': 'تابعنا على فيسبوك',
+                'social-twitter': 'تابعنا على تويتر',
+                'social-pinterest': 'تابعنا على بينتيريست',
+                'footer-follow': 'تابعنا',
+                'footer-rights': 'جميع الحقوق محفوظة.'
+            },
+            om: {
+                'title': 'Queen Styles | Uffata Dubartootaa',
+                'nav-home': 'Fuula Durii',
+                'nav-gallery': 'Galari',
+                'nav-about': 'Nuti Keenya',
+                'nav-contact': 'Nu Qunnamuu',
+                'lang-am': 'Amharic',
+                'lang-en': 'English',
+                'lang-ar': 'Arabiffa',
+                'lang-om': 'Afa Asc="no-referrer-when-downgrade">Afaan Oromoo',
+                'lang-ti': 'Tigrinya',
+                'hero-subtitle': 'Itti Uffatni fi Qananinni wal argan',
+                'gallery-title': 'Walitti Qabanna Keenya',
+                'gallery-dresses': 'Uffata Daraaraa',
+                'gallery-tops': 'Uffata Gubbaa',
+                'gallery-skirts': 'Uffata Gad-dambalaa',
+                'gallery-abayas': 'Abayyoota',
+                'gallery-hijab': 'Hijab',
+                'gallery-shoes': 'Konkolaataa',
+                'gallery-bags': 'Boorsaa',
+                'gallery-accessories': 'Meeshaalee',
+                'about-title': 'Nuti Keenya',
+                'contact-title': 'Nu Qunnamuu',
+                'contact-details': 'Ibsa Keenya',
+                'contact-form-title': 'Ergaa Nuuf Ibsaa',
+                'form-name': 'Maqaa',
+                'form-email': 'Imeelii',
+                'form-message': 'Ergaa',
+                'form-submit': 'Ergaa Ergaa',
+                'social-tiktok': 'TikTok irratti nu hordofaa',
+                'social-instagram': 'Instagram irratti nu hordofaa',
+                'social-facebook': 'Facebook irratti nu hordofaa',
+                'social-twitter': 'Twitter irratti nu hordofaa',
+                'social-pinterest': 'Pinterest irratti nu hordofaa',
+                'footer-follow': 'Nu Hordofaa',
+                'footer-rights': 'Mirgoota hundi qabamanii jiru.'
+            },
+            ti: {
+                'title': 'ንግስቲ ቅጥዕ (Queen Styles) | መደብር ክዳውንቲ ኣንስቲ',
+                'nav-home': 'መነሻ',
+                'nav-gallery': 'ጋለሪ',
+                'nav-about': 'ብዛዕባና',
+                'nav-contact': 'ርኸቡና',
+                'lang-am': 'ኣምሓርኛ',
+                'lang-en': 'እንግሊዝኛ',
+                'lang-ar': 'ዓረብኛ',
+                'lang-om': 'ኦሮምኛ',
+                'lang-ti': 'ትግርኛ',
+                'hero-subtitle': 'ቅጥዕን ጸጋን ኣብ ዝራኸቡሉ',
+                'gallery-title': 'እተን ምርጫታትና',
+                'gallery-dresses': 'ክዳውንቲ',
+                'gallery-tops': 'ላዕለዎት ክዳውንቲ',
+                'gallery-skirts': 'ስኪርታት',
+                'gallery-abayas': 'ኣባያታት',
+                'gallery-hijab': 'ሂጃብ',
+                'gallery-shoes': 'ጫማታት',
+                'gallery-bags': 'ቦርሳታት',
+                'gallery-accessories': 'መለዋወጢ',
+                'about-title': 'ብዛዕባና',
+                'contact-title': 'ርኸቡና',
+                'contact-details': 'ዝርዝርና',
+                'contact-form-title': 'መልእኽቲ ስደዱልና',
+                'form-name': 'ስም',
+                'form-email': 'ኢመይል',
+                'form-message': 'መልእኽቲ',
+                'form-submit': 'መልእኽቲ ስደድ',
+                'social-tiktok': 'ኣብ ቲክቶክ ተኸተሉና',
+                'social-instagram': 'ኣብ ኢንስታግራም ተኸተሉና',
+                'social-facebook': 'ኣብ ፌስቡክ ተኸተሉና',
+                'social-twitter': 'ኣብ ትዊተር ተኸተሉና',
+                'social-pinterest': 'ኣብ ፒንተረስት ተኸተሉና',
+                'footer-follow': 'ተኸተሉና',
+                'footer-rights': 'ኩለን መሰላት ዝተሓለዋ እየን።'
+            }
+        };
+
+        // JavaScript for handling navigation, mobile menu, and language selection
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageSections = document.querySelectorAll('.page-section');
+            const languageButton = document.getElementById('language-button');
+            const languageDropdownMenu = document.getElementById('language-dropdown-menu');
+            const mobileLanguageButton = document.getElementById('mobile-language-button');
+            const mobileLanguageDropdownMenu = document.getElementById('mobile-language-dropdown-menu');
+            const languageItems = document.querySelectorAll('.language-item');
+            const currentYear = new Date().getFullYear();
+            document.getElementById('year').textContent = currentYear;
+
+            // Function to update language
+            function updateLanguage(lang) {
+                const elements = document.querySelectorAll('[data-translate]');
+                elements.forEach(element => {
+                    const key = element.getAttribute('data-translate');
+                    if (translations[lang] && translations[lang][key]) {
+                        element.textContent = translations[lang][key];
+                    }
+                });
+
+                // Update document title
+                document.title = translations[lang].title;
+
+                // Update HTML lang and dir attributes
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            }
+
+            // Function to show a specific page
+            function showPage(pageId) {
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(pageId).classList.add('active');
+                
+                // Scroll to the top of the new section for smooth navigation
+                document.getElementById(pageId).scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = e.target.getAttribute('href').substring(1);
+                    showPage(pageId);
+                    // Close mobile menu after a link is clicked
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Toggle mobile menu visibility and ARIA state
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Toggle language dropdown visibility and ARIA state
+            function toggleLanguageDropdown(button, menu) {
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                button.setAttribute('aria-expanded', !isExpanded);
+                menu.classList.toggle('show');
+            }
+
+            languageButton.addEventListener('click', () => {
+                toggleLanguageDropdown(languageButton, languageDropdownMenu);
+            });
+
+            mobileLanguageButton.addEventListener('click', () => {
+                toggleLanguageDropdown(mobileLanguageButton, mobileLanguageDropdownMenu);
+            });
+
+            // Handle language selection
+            languageItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const lang = e.currentTarget.getAttribute('data-lang');
+                    const langText = e.currentTarget.querySelector('span').textContent;
+                    const flagSrc = e.currentTarget.querySelector('img').src;
+                    
+                    // Update desktop button
+                    languageButton.querySelector('span').textContent = langText;
+                    languageButton.querySelector('img').src = flagSrc;
+                    languageButton.querySelector('img').alt = `${langText} flag`;
+                    
+                    // Update mobile button
+                    mobileLanguageButton.querySelector('span').textContent = langText.slice(0, 2).toUpperCase();
+                    mobileLanguageButton.querySelector('img').src = flagSrc;
+                    mobileLanguageButton.querySelector('img').alt = `${langText} flag`;
+                    
+                    // Close dropdowns
+                    languageDropdownMenu.classList.remove('show');
+                    mobileLanguageDropdownMenu.classList.remove('show');
+                    languageButton.setAttribute('aria-expanded', 'false');
+                    mobileLanguageButton.setAttribute('aria-expanded', 'false');
+                    
+                    // Update page content
+                    updateLanguage(lang);
+                });
+            });
+
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!languageButton.contains(e.target) && !languageDropdownMenu.contains(e.target)) {
+                    languageDropdownMenu.classList.remove('show');
+                    languageButton.setAttribute('aria-expanded', 'false');
+                }
+                if (!mobileLanguageButton.contains(e.target) && !mobileLanguageDropdownMenu.contains(e.target)) {
+                    mobileLanguageDropdownMenu.classList.remove('show');
+                    mobileLanguageButton.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Handle form submission (front-end only)
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                console.log('Form submitted!');
+                const formData = new FormData(contactForm);
+                const data = Object.fromEntries(formData.entries());
+                console.log(data);
+
+                const messageBox = document.createElement('div');
+                messageBox.className = "fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#D4AF37] text-white px-6 py-3 rounded-lg shadow-xl transition-all duration-300 opacity-0 transform translate-y-4 z-50";
+                messageBox.setAttribute('role', 'alert');
+                messageBox.textContent = "Thank you for your message! We'll get back to you shortly.";
+                document.body.appendChild(messageBox);
+                
+                setTimeout(() => {
+                    messageBox.style.opacity = '1';
+                    messageBox.style.transform = 'translateY(0)';
+                }, 100);
+
+                setTimeout(() => {
+                    messageBox.style.opacity = '0';
+                    messageBox.style.transform = 'translateY(40px)';
+                    setTimeout(() => messageBox.remove(), 500);
+                }, 3000);
+
+                contactForm.reset();
+            });
+
+            // Initial page load: show the home page and set default language
+            const initialPage = window.location.hash.substring(1) || 'home';
+            if (document.getElementById(initialPage)) {
+                showPage(initialPage);
+            } else {
+                showPage('home');
+            }
+            updateLanguage('en');
+        });
+    </script>
+</body>
+</html>
